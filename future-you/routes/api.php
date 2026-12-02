@@ -7,6 +7,7 @@ use App\Http\Controllers\WorkoutExerciseController;
 use App\Http\Controllers\WorkoutSessionController;
 use App\Http\Controllers\WorkoutSetController;
 use App\Http\Controllers\AuthController;
+use App\Http\Controllers\PasswordResetController;
 use App\Http\Controllers\PersonalRecordController;
 use App\Http\Controllers\PostController;
 use App\Http\Controllers\WorkoutTemplateController;
@@ -43,9 +44,11 @@ Route::post('/workout-sets',[WorkoutSetController::class,'store'])->middleware('
 Route::get('/workout-sets/{id}',[WorkoutSetController::class,'show'])->middleware('auth:sanctum');
 Route::patch('/workout-sets/{id}',[WorkoutSetController::class,'update'])->middleware('auth:sanctum');
 Route::delete('/workout-sets/{id}',[WorkoutSetController::class,'destroy'])->middleware('auth:sanctum');
-Route::post('/user/register',[AuthController::class,'register']);
-Route::post('/user/login',[AuthController::class,'login']);
+Route::post('/user/register',[AuthController::class,'register'])->middleware('throttle:3,15');
+Route::post('/user/login',[AuthController::class,'login'])->middleware('throttle:3,15');
 Route::post('/user/logout',[AuthController::class,'logout'])->middleware('auth:sanctum');
+Route::post('/user/forgot-password',[PasswordResetController::class,'forgotPassword'])->middleware('throttle:3,15');
+Route::post('/user/reset-password',[PasswordResetController::class,'resetPassword']);
 Route::get('/workout-templates',[WorkoutTemplateController::class,'index'])->middleware('auth:sanctum');
 Route::post('/workout-templates',[WorkoutTemplateController::class,'store'])->middleware('auth:sanctum');
 Route::get('/workout-templates/{id}',[WorkoutTemplateController::class,'show'])->middleware('auth:sanctum');
@@ -59,7 +62,6 @@ Route::get('/posts/own-posts',[PostController::class,'showUserPosts'])->middlewa
 Route::get('/posts/{id}',[PostController::class,'show'])->middleware('auth:sanctum');
 Route::delete('/posts/{id}',[PostController::class,'destroy'])->middleware('auth:sanctum');
 Route::get('/pr',[PersonalRecordController::class,'index'])->middleware('auth:sanctum');
-
 
 
 

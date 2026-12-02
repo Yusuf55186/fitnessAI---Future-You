@@ -10,6 +10,7 @@ import { useNavigate } from "react-router-dom";
 import { getPersonalRecords } from "../../api/services";
 import { type PersonalRecord } from "../../types/workout/workout";
 import { type WorkoutSession } from "../../types/workout/workout";
+import { Card } from "../../components/ui/Card/Card";
 type Props = {
     username:string;
     language:language;
@@ -37,6 +38,23 @@ const [pr, setPr] = useState<PersonalRecord[]>([]);
          const sessionDate = new Date(session.date);
          return sessionDate >= startWeek && sessionDate < endWeek ;
     });
+    
+    const finishedSessions = workoutSessions.filter((session) => {
+        return (session.finished_at !== null)
+    });
+    const finishedWorkoutCount = finishedSessions.length;
+    const getCharacterStage = () => {
+    if (finishedWorkoutCount >= 10){
+        return "Veteran"
+    }
+    else if (finishedWorkoutCount >= 3){
+        return "Regular"
+    }
+    else {
+        return "Rookie"
+    }
+}
+const characterStage =  getCharacterStage();
     useEffect(() => {
         const fetchData = async () => {
             try {
@@ -86,6 +104,13 @@ const stats = [
     const StartWorkouthandler = () => {
         navigate("/workout-sessions");
     } 
+    const evolution = {
+  Rookie: { image: '/characters/rookie.png', next: 'Regular', goal: 3 },
+  Regular: { image: '/characters/regular.png', next: 'Veteran', goal: 10 },
+  Veteran: { image: '/characters/veteran.png', next: null, goal: 10 },
+}[characterStage];
+
+const workoutsRemaining = Math.max(evolution.goal - finishedWorkoutCount, 0);
     return (
         <div>
             <section className="flex flex-col gap-fy-2">
@@ -107,21 +132,49 @@ const stats = [
             sessionName={translations[language].workoutday}
             exerciseCount={workoutSessions.length}
             durationTime={45}
+            
         />
     </section>
-    <div className="dashboard-stats">
-            {stats.map((stat)=>{
-                return (
-                    <StatCard key={stat.label}
-                    label={stat.label}
-                    value={stat.value}
-                    
-                    />
-                    
-                )
-            })}
-            </div>
-        </div>
+    
+    <section className="space-y-4">
+  <Card className="flex items-center gap-4">
+    <img
+      src={evolution.image}
+      alt=""
+      className="h-24 w-20 shrink-0 object-contain sm:h-32 sm:w-28"
+    />
+
+    <div className="min-w-0 flex-1">
+      <p className="text-sm text-fy-text-secondary">Character Evolution</p>
+      <h2 className="text-2xl font-bold text-fy-accent">{characterStage}</h2>
+
+      {evolution.next ? (
+        <>
+          <p>{finishedWorkoutCount} van {evolution.goal} workouts afgerond</p>
+          <progress
+            aria-label={`Voortgang naar ${evolution.next}`}
+            value={finishedWorkoutCount}
+            max={evolution.goal}
+            className="mt-2 w-full accent-fy-accent"
+          />
+          <p className="text-sm text-fy-text-secondary">
+            Nog {workoutsRemaining} {workoutsRemaining === 1 ? 'workout' : 'workouts'} tot{' '}
+            <strong>{evolution.next}</strong>
+          </p>
+        </>
+      ) : (
+        <p>{finishedWorkoutCount} workouts afgerond · Hoogste stage bereikt</p>
+      )}
+    </div>
+  </Card>
+
+  <div className="dashboard-stats">
+    {stats.map((stat) => (
+      <StatCard key={stat.label} label={stat.label} value={stat.value} />
+    ))}
+  </div>
+</section>  
+ </div>
         
     )
 }
