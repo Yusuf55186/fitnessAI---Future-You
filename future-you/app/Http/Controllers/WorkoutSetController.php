@@ -5,7 +5,7 @@ use App\Models\WorkoutSet;
 use Illuminate\Http\Request;
 use Illuminate\Validation\Rule;
 use App\Models\WorkoutExercise;
-use App\Models\WorkoutSession;
+
 class WorkoutSetController extends Controller
 {
     /**
@@ -35,7 +35,7 @@ class WorkoutSetController extends Controller
     {
         
         $validated = $request->validate([
-            'reps' => 'required|integer',
+            'reps' => 'required|integer|min:1',
             'weight' => 'required|numeric',
             'rir' => 'required|integer',
             'session_id' => 'exists:workout_sessions,id|integer|required',
@@ -103,7 +103,7 @@ class WorkoutSetController extends Controller
             ],403);
         }
         $validated = $request->validate([
-            'reps' => 'required|integer',
+            'reps' => 'required|integer|min:1',
             'weight' => 'required|numeric',
             'rir' => 'required|integer',
         ]);
