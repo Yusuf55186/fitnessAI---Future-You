@@ -10,6 +10,7 @@ import   FuturizePage  from './Posts/FuturizePosts';
 import { AccountPage } from './components/AccountPage';
 import { logoutUser } from './api/services';
 import { PersonalRecords } from './PersonalRecord';
+import { ForgotPassword } from './components/ForgotPassword';
 export const App = () => {
   
   const [language, setLanguage] = useState<language>('nl');
@@ -77,6 +78,7 @@ useEffect(() => {
     >
       <Route path="/workout-sessions" element={<WorkoutSessionPage language={language} />} />
       <Route path="/workout-sessions/:id" element={<WorkoutSessionPage language={language} />} />
+      <Route path="/user/forgot-password" element={<ForgotPassword />} />
       <Route 
     path="/posts"
     element={<FuturizePage language={language} />}

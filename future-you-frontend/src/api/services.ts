@@ -2,6 +2,7 @@ import { API_URL, AuthHeaders, authFetch } from './config';
 
 import type { ApiResponse, CreatedWorkoutSession, WorkoutSession, WorkoutSetResponse, WorkoutTemplate, PersonalRecord } from '../types/workout/workout';
 import type { Post } from "../types/posts"
+
 export const getWorkoutTemplates = async (): Promise<WorkoutTemplate[]> => {
     const response = await authFetch(`${API_URL}/workout-templates`, { headers: AuthHeaders() });
     const result: ApiResponse<WorkoutTemplate[]> = await response.json();
@@ -189,4 +190,18 @@ export const getPersonalRecords = async () => {
             throw new Error(data.message || "Failed to get PR");
         }
         return data;
+}
+export const forgotPassword = async (email:string) => {
+    const response = await fetch(`${API_URL}/user/forgot-password`,{
+        headers: {
+            "Content-Type": "application/json"
+        },
+        method:'POST',
+        body:JSON.stringify({email}),
+    });
+   const data = await response.json();
+    if(!response.ok){
+        throw new Error("Couldn't send link")
+    }
+    return data;
 }
