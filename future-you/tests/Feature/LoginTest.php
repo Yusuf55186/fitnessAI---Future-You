@@ -52,4 +52,18 @@ class LoginTest extends TestCase
         $response->assertStatus(401);
 
 }
+public function test_login_with_unathenticated_user()
+{
+    User::factory()->create([
+        'email' => 'john@example.com',
+        'password' => 'chestdaymannetje'
+    ]);
+    $response = $this->postJson('api/user/login',[
+            'email' => 'rick@example.com',
+            'password' => 'demanvanvandaag',
+        ]);
+        $response->assertJsonMissingPath('data.token');
+        $response->assertStatus(401);
+
+}
 }
