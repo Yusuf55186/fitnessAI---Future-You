@@ -100,9 +100,9 @@ const stats = [
         navigate("/workout-sessions");
     } 
     const evolution = {
-  Rookie: { image: '/characters/rookie.png', next: 'Regular', goal: 3 },
-  Regular: { image: '/characters/regular.png', next: 'Veteran', goal: 10 },
-  Veteran: { image: '/characters/veteran.png', next: null, goal: 10 },
+  Rookie: { image: '/characters/rookie.png', next: 'Regular', goal: 10 },
+  Regular: { image: '/characters/Geïsoleerde atletische stripfiguur in sportkleding.png', next: 'Veteran', goal: 20 },
+  Veteran: { image: '/characters/veteran.png', next: null, goal: 40 },
 }[characterStage];
 
 
@@ -124,9 +124,19 @@ const stats = [
             <div className="dashboard-messagebox">
 
                 <div className="dashboard-dialogue">
-                    <h2>Future You</h2>
+                    
+                   <div className="dashboard-dialogue-speaker">
+    <img
+        src="/characters/future-you-portrait.png"
+        alt=""
+    />
 
-                    <p>{translations[language].humor}</p>
+    <h2>Future You</h2>
+</div>
+
+<p className="dashboard-dialogue-bubble">
+    {translations[language].humor}
+</p>
 
                     <span>{translations[language].workout}</span>
                     <span>45 min</span>
@@ -150,6 +160,7 @@ const stats = [
                             </p>
 
                             <progress
+                            className="evolution-progress"
                                 aria-label={`Voortgang naar ${evolution.next}`}
                                 value={finishedWorkoutCount}
                                 max={evolution.goal}
@@ -170,12 +181,7 @@ const stats = [
           />
                                 ))}
                                 
-        <progress
-    aria-label={`Voortgang naar ${evolution.next}`}
-    value={finishedWorkoutCount}
-    max={evolution.goal}
-    className="sr-only"
-/>
+       
     
 
     
