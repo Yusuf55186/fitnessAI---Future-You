@@ -1,3 +1,5 @@
+import { GameMenuItem } from "../../GameMenuItem/GameMenu"
+import { GameMenuGroup } from "../../GameMenuItem/GameMenuGroup";
 
 type Props = {
     activePath: string;
@@ -12,24 +14,21 @@ export const Sidebar = ({activePath}:Props) => {
                 label:"Dashboard",
                 href:"/dashboard"
                 }
+                
             ]
         },
         {
             title:"Training",
             items:[
-                
                 {
-                    label:"Start Workout",
-                    href:"/start-workout"
+                label:"exercises",
+                href:"/workout-sessions",
                 },
                 {
                     label:"Workout History",
                     href:"/history"
                 },
-                {
-                    label:"Exercises",
-                    href: "/exercises"
-                },
+                
                 
             ]
         },
@@ -63,48 +62,37 @@ export const Sidebar = ({activePath}:Props) => {
                 }
     ]
     return (
-        <aside className="app-shell-sidebar">
-            <nav className="app-shell-sidebar-nav">
-                {sideBarSections.map((section) =>{
-                    return (
-                        <section>
-                        <h2
-                        className="text-fy-xs font-fy-semibold uppercase tracking-wider text-fy-muted"
-                         key={section.title}>{section.title}</h2>
-                         <ul className="mt-fy-2 flex flex-col gap-fy-2"
-                        >
-                        {section.items.map((item) =>{
-                            const isActive = item.href === activePath
-                            return (
-                                
-                                
-                                <li key={item.href}>
-                                    <a 
-                                    href={item.href}
-                                    className={`block rounded-fy-md px-fy-3 py-fy-2 text-fy-sm text-fy-text-secondary transition-colors hover:bg-fy-surface-hover hover:text-fy-text cursor-pointer ${
-                                        isActive ? "bg-fy-accent text-fy-text-on-accent font-fy-semibold"
-                                        : "text-fy-text-muted"
-                                    }`}>
-                                        
-                                        {item.label}
+    <aside className="app-shell-sidebar">
 
-                                        <p className="text-fy-accent text-sm relaxed py-4 font-fy-bold">
-                                        {item.subtitle}
-                                        </p>
-                                        
-                                        
-                                        
-                                        </a>
-                                </li>
-                                
-                            )
-                        })}
-                        </ul>
-                        </section>
-                        
-                    )
-                })}
-            </nav>
-        </aside>
-    )
+        <nav className="app-shell-sidebar-nav">
+            {sideBarSections.map(section => {
+                if (section.items.length === 0) {
+                    return null;
+                }
+
+                if (section.items.length === 1) {
+                    const item = section.items[0];
+
+                    return (
+                        <GameMenuItem
+                            key={item.href}
+                            label={item.label}
+                            href={item.href}
+                            isActive={activePath === item.href}
+                        />
+                    );
+                }
+
+                return (
+                    <GameMenuGroup
+                        key={section.title}
+                        title={section.title}
+                        items={section.items}
+                        activePath={activePath}
+                    />
+                );
+            })}
+        </nav>
+    </aside>
+)
 }

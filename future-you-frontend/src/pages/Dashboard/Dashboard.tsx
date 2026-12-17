@@ -1,5 +1,3 @@
-import { StatCard } from "../../features/components/dashboard/StatCard";
-import { WorkoutCard } from "../../features/components/workouts/Workout";
 import { translations } from "../../il8n/translations";
 import type { language } from "../../types/language";
 import { useState } from "react";
@@ -10,13 +8,12 @@ import { useNavigate } from "react-router-dom";
 import { getPersonalRecords } from "../../api/services";
 import { type PersonalRecord } from "../../types/workout/workout";
 import { type WorkoutSession } from "../../types/workout/workout";
-import { Card } from "../../components/ui/Card/Card";
 type Props = {
     username:string;
     language:language;
 }
 
-export const Dashboard = ({username,language}:Props) => {
+export const Dashboard = ({language}:Props) => {
     
     const [workoutSessions, setWorkoutSessions] = useState<WorkoutSession[]>([]);
 const [pr, setPr] = useState<PersonalRecord[]>([]);
@@ -95,9 +92,7 @@ const stats = [
             value:benchPr?.weight ?? 0
         }
     ]
-    console.log('startweek',startWeek)
-    console.log('endweek',endWeek)
-    console.log('Weekly stats',weeklySessions);
+    
     if (error) return <div>Error: {error}</div>;
     if (loading) return <div>Loading...</div>;
 
@@ -110,71 +105,110 @@ const stats = [
   Veteran: { image: '/characters/veteran.png', next: null, goal: 10 },
 }[characterStage];
 
-const workoutsRemaining = Math.max(evolution.goal - finishedWorkoutCount, 0);
-    return (
-        <div>
-            <section className="flex flex-col gap-fy-2">
-                <p className="text-fy-xs font-fy-semibold tracking-wider text-fy-accent">{translations[language].morninglabel}</p>
-                <h1 className="text-fy-xl text-fy-text font-fy-bold">{translations[language].greeting} {username}</h1>
-                <p className="text-fy-md text-fy-text-secondary">{
-                translations[language].subtitle}</p>
-                <p className="text-fy-md text-fy-accent font-fy-bold">
-                {translations[language].humor}</p>
-                </section>
-                <section className="mt-fy-7">
-        <h2 className="text-fy-xl font-fy-semibold text-fy-text">
-            
-            {translations[language].workout}
-        </h2>
-        <WorkoutCard
-        language={language}
-            onStart={StartWorkouthandler}
-            sessionName={translations[language].workoutday}
-            exerciseCount={workoutSessions.length}
-            durationTime={45}
-            
-        />
-    </section>
+
+
+   return (
+    <div className="dashboard-v2">
+
+        <section className="dashboard-hero">
+
+            <div className="dashboard-character">
+                <img
+                    src={evolution.image}
+                    alt=""
+                />
+                
+                
+            </div>
+
+            <div className="dashboard-messagebox">
+
+                <div className="dashboard-dialogue">
+                    <h2>Future You</h2>
+
+                    <p>{translations[language].humor}</p>
+
+                    <span>{translations[language].workout}</span>
+                    <span>45 min</span>
+
+                    <button
+                        type="button"
+                        onClick={StartWorkouthandler}
+                    >
+                        Start training
+                    </button>
+                </div>
+
+                <div className="dashboard-evolution">
+                    <h2>{characterStage}</h2>
+
+                    {evolution.next ? (
+                        <>
+                            <p>
+                                {finishedWorkoutCount}/{evolution.goal}
+                                {" "}workouts
+                            </p>
+
+                            <progress
+                                aria-label={`Voortgang naar ${evolution.next}`}
+                                value={finishedWorkoutCount}
+                                max={evolution.goal}
+                            />
+                            <div className="evolution-progress"
+                            
+                            >
+                                {Array.from({length:evolution.goal}).map((_,index) =>(
     
-    <section className="space-y-4">
-  <Card className="flex items-center gap-4">
-    <img
-      src={evolution.image}
-      alt=""
-      className="h-24 w-20 shrink-0 object-contain sm:h-32 sm:w-28"
-    />
-
-    <div className="min-w-0 flex-1">
-      <p className="text-sm text-fy-text-secondary">Character Evolution</p>
-      <h2 className="text-2xl font-bold text-fy-accent">{characterStage}</h2>
-
-      {evolution.next ? (
-        <>
-          <p>{finishedWorkoutCount} van {evolution.goal} workouts afgerond</p>
-          <progress
-            aria-label={`Voortgang naar ${evolution.next}`}
-            value={finishedWorkoutCount}
-            max={evolution.goal}
-            className="mt-2 w-full accent-fy-accent"
-          />
-          <p className="text-sm text-fy-text-secondary">
-            Nog {workoutsRemaining} {workoutsRemaining === 1 ? 'workout' : 'workouts'} tot{' '}
-            <strong>{evolution.next}</strong>
-          </p>
-        </>
-      ) : (
-        <p>{finishedWorkoutCount} workouts afgerond · Hoogste stage bereikt</p>
-      )}
-    </div>
-  </Card>
-
-  <div className="dashboard-stats">
-    {stats.map((stat) => (
-      <StatCard key={stat.label} label={stat.label} value={stat.value} />
-    ))}
-  </div>
-</section>  
- </div>
         
-    )
+            <span 
+            key={index}
+            className="evolution-progress-step"
+            data-completed={index < finishedWorkoutCount}
+            style={{
+    "--step-index": index
+} as React.CSSProperties}
+          />
+                                ))}
+                                
+        <progress
+    aria-label={`Voortgang naar ${evolution.next}`}
+    value={finishedWorkoutCount}
+    max={evolution.goal}
+    className="sr-only"
+/>
+    
+
+    
+</div>
+
+                            <p>
+                                Volgende rank: {evolution.next}
+                            </p>
+                        </>
+                    ) : (
+                        <p>
+                            {finishedWorkoutCount} workouts afgerond
+                            · Hoogste stage bereikt
+                        </p>
+                    )}
+                </div>
+
+            </div>
+
+        </section>
+
+        <section className="dashboard-performance">
+            {stats.map(stat => (
+                <div
+                    className="dashboard-stat"
+                    key={stat.label}
+                >
+                    <strong>{stat.value}</strong>
+                    <span>{stat.label}</span>
+                </div>
+            ))}
+        </section>
+
+    </div>
+);
 }

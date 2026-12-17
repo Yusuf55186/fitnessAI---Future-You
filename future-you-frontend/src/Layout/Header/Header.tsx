@@ -1,9 +1,8 @@
 import { Logo } from "../../components/ui/Logo/Logo";
-import { Navigation } from "../Navigation";
 import { LanguageSwitcher } from "../LanguageSwitcher";
 import { Account } from "../Account";
 import type { language } from "../../types/language";
-import { useId, useState } from "react";
+import { useId, useState, type ReactNode } from "react";
 import { Menu, X } from "lucide-react";
 import { Link, NavLink, useNavigate } from "react-router-dom";
 import { LogoutUser } from "../../components/Logout";
@@ -19,9 +18,10 @@ type Props = {
     language: language;
     setLanguage: (language: language) => void;
     onLogout: () => Promise<void>;
+    children:ReactNode;
 };
 
-export const Header = ({ language,setLanguage,onLogout}: Props) => {
+export const Header = ({ language,setLanguage,onLogout,children}: Props) => {
     const navigate = useNavigate();
     const menuId = useId();
     const [isMenuOpen, setIsMenuOpen] = useState(false);
@@ -53,9 +53,7 @@ export const Header = ({ language,setLanguage,onLogout}: Props) => {
                 </button>
             </div>
 
-            <nav className="app-shell-header-navigation">
-                <Navigation />
-            </nav>
+            {children}
 
             <div id={menuId} className="app-shell-header-preferences" data-open={isMenuOpen}>
                 <nav
@@ -79,6 +77,7 @@ export const Header = ({ language,setLanguage,onLogout}: Props) => {
                     <LogoutUser onLogout={onLogout} />
                 </div>
             </div>
+           
         </header>
     );
 }

@@ -15,15 +15,21 @@ export const AppShell = ({children,activePath,language,setLanguage,onLogout}:Pro
         className="app-shell"
         dir={language === "arz" ? "rtl" : "ltr"}
         >
-            <Header onLogout={onLogout} language={language} setLanguage={setLanguage}  />
-
-            <div className="app-shell-layout">
-                <Sidebar activePath={activePath}/>
+             <Header
+        onLogout={onLogout}
+        language={language}
+        setLanguage={setLanguage}
+        children={
+            <Sidebar activePath={activePath} />
+        }
+    />
+            
+                
 
                 <main className="app-shell-main">
                     {children}
                 </main>
             </div>
-        </div>
+        
     );
 }
