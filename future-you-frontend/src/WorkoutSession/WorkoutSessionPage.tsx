@@ -9,6 +9,7 @@ import { translations } from "../il8n/translations";
 import type { language } from "../types/language";
 import { WorkoutTimer } from "../components/WorkoutTimer/WorkoutTimer";
 import { FinishWorkoutModal } from "../components/ui/FinishWorkoutModal/FinishWorkoutModal";
+import { TrainingMode } from "./TraningMode";
 
 type Props = {
     language:language
@@ -51,6 +52,52 @@ export const WorkoutSessionPage = ({language}:Props) => {
             fetchData();
         }
     }, [isAddExerciseOpen]);
+    const trainingModeMetadata = [
+    {
+        name: "Push",
+        image: "/characters/training/push.png",
+        description: "Borst | Schouders | Triceps",
+        isWide: false
+    },
+    {
+        name:"Pull",
+        image: "/characters/training/pull.png",
+        description: "Back | Biceps",
+        isWide: false
+    },
+{
+    name:"Legs",
+        image: "/characters/training/legs.png",
+        description: "Quadriceps | Hamstrings | Calves",
+        isWide: false
+},
+{
+    name:"Upper",
+        image: "/characters/training/upper.png",
+        description: "Chest | Back | Triceps | Biceps | Shoulders",
+        isWide: false
+},
+{
+    name:"Lower",
+        image: "/characters/training/lower.png",
+        description: "Quadriceps | Hamstrings | Calves | Abs",
+        isWide: false
+},
+{
+    name:"Batman Split",
+        image: "/characters/training/batman-split.png",
+        description: "Gotham will be safe again!",
+        isWide: false
+},
+{
+    name:"Full Body",
+        image: "/characters/training/full-body.png",
+        description: "Chest | Back | Triceps | Biceps | Shoulders | Quadriceps | Hamstrings | Claves | Abs | Core",
+        isWide: false
+}
+
+    // Overige trainingsmodi
+];
 useEffect(() => {
     if (!id) {
         const fetchTemplates = async () => {
@@ -120,18 +167,25 @@ useEffect(() => {
                     <Card><p>No workout templates available yet.</p></Card>
                 ) : (
                     <div className="flex flex-col gap-fy-3" role="radiogroup" aria-label="Workout templates">
-                        {templates.map((template) => (
-                            <button
-                                key={template.id}
-                                type="button"
-                                role="radio"
-                                aria-checked={selectedTemplateId === template.id}
-                                onClick={() => setSelectedTemplateId(template.id)}
-                                className={`w-full rounded-lg border p-fy-4 text-left ${selectedTemplateId === template.id ? "border-fy-accent" : "border-fy-border"}`}
-                            >
-                                <span className="font-fy-semibold">{template.name}</span>
-                            </button>
-                        ))}
+                        {templates.map((template) => {
+                            const metadata = trainingModeMetadata.find((mode) =>(
+                                mode.name === template.name
+                            ))
+                            return(
+                            <TrainingMode
+                            key={template.id}
+                            title={template.name}
+                            isSelected={selectedTemplateId === template.id}
+                            onSelect={() => setSelectedTemplateId(template.id)}
+                            isWide={metadata?.isWide}
+                            image={metadata?.image}
+                            description={metadata?.description}
+
+                            > 
+                            </TrainingMode>
+                        
+                        )
+                        })}
                     </div>
                 )}
                 {selectedTemplateId !== null && (

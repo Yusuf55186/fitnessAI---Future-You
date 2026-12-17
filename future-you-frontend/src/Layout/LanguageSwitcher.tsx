@@ -1,4 +1,5 @@
 import type { language } from "../types/language";
+import { Globe } from "lucide-react";
 
 type LanguageOption = {
     label: string;
@@ -10,7 +11,10 @@ type Props = {
     setLanguage: (language: language) => void;
 };
 
-export const LanguageSwitcher = ({ language, setLanguage }: Props) => {
+export const LanguageSwitcher = ({
+    language,
+    setLanguage
+}: Props) => {
     const languages: LanguageOption[] = [
         { label: "NL", value: "nl" },
         { label: "EN", value: "en" },
@@ -18,26 +22,22 @@ export const LanguageSwitcher = ({ language, setLanguage }: Props) => {
     ];
 
     return (
-        <div className="inline-flex items-center gap-1 rounded-xl border border-fy-border bg-fy-surface p-1">
-            {languages.map((lang) => (
-                <button
-                    key={lang.value}
-                    type="button"
-                    onClick={() => setLanguage(lang.value)}
-                    aria-pressed={language === lang.value}
-                    className={`
-                        rounded-lg px-4 py-2 text-sm font-semibold
-                        transition-all duration-200
-                        ${
-                            language === lang.value
-                                ? "bg-fy-accent text-fy-text-on-accent shadow-sm"
-                                : "text-fy-text-muted hover:bg-fy-accent/10 hover:text-fy-text"
-                        }
-                    `}
-                >
-                    {lang.label}
-                </button>
-            ))}
+        <div className="player-language">
+            <Globe size={18} aria-hidden="true" />
+
+            <div className="player-language-options">
+                {languages.map((lang) => (
+                    <button
+                        key={lang.value}
+                        type="button"
+                        onClick={() => setLanguage(lang.value)}
+                        aria-pressed={language === lang.value}
+                        className="player-language-option"
+                    >
+                        {lang.label}
+                    </button>
+                ))}
+            </div>
         </div>
     );
 };
